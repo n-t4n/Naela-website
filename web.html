@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>המשימה: כמה שיותר לא</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ── ABRAHAM FONT ── */
+@font-face {
+  font-family: 'Abraham';
+  src: url('https://fonts.gstatic.com/ea/notoseriffhebrew/v1/NotoSerifHebrew-Regular.ttf') format('truetype');
+}
+
+/* fallback: use a bold rubik as stand-in if Abraham unavailable locally */
+@font-face {
+  font-family: 'Abraham';
+  src: local('Abraham'), local('Abraham-Regular');
+  font-weight: 400 900;
+}
+
+:root {
+  --bh-cream: #f0ebe0;
+  --bh-black: #111108;
+  --bh-red:   #d63a1a;
+  --bh-yellow:#e8b800;
+  --bh-blue:  #1a5ca8;
+  --bh-white: #faf7f2;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: 'Abraham', 'Rubik', sans-serif;
+  background: #2a2520;
+  color: var(--bh-black);
+  direction: rtl;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+/* Desktop container */
+#site-wrap {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 100vh;
+  background: var(--bh-cream);
+  position: relative;
+  box-shadow: 0 0 80px rgba(0,0,0,0.5);
+}
+
+/* ── PAGE SYSTEM ── */
+.page { display: none; min-height: 100vh; width: 100%; }
+.page.active { display: flex; flex-direction: column; }
+
+/* ── TOP BAR ── */
+.topbar {
+  background: var(--bh-black);
+  padding: 0 48px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.topbar-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--bh-yellow);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.topbar-title span { color: var(--bh-red); }
+
+.back-btn {
+  font-family: 'Abraham', 'Rubik', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bh-cream);
+  background: none;
+  border: 1.5px solid #444;
+  padding: 7px 16px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: border-color .2s, color .2s;
+}
+.back-btn:hover { border-color: var(--bh-yellow); color: var(--bh-yellow); }
+
+/* ════════════════════════════
+   HOME PAGE
+════════════════════════════ */
+#page-home .topbar { display: none; }
+
+#page-home {
+  position: relative;
+  background: var(--bh-cream);
+  overflow: hidden;
+}
+
+/* BIG geometric background shapes */
+.home-geo {
+  position: absolute;
+  pointer-events: none;
+}
+.hg-red-circle {
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: var(--bh-red);
+  top: -60px; right: -60px;
+}
+.hg-yellow-rect {
+  width: 220px; height: 200px;
+  background: var(--bh-yellow);
+  top: 0; left: 0;
+}
+.hg-black-bar {
+  width: 28px; height: 100vh;
+  background: var(--bh-black);
+  top: 0; left: 160px;
+}
+.hg-blue-tri {
+  width: 0; height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 140px solid var(--bh-blue);
+  bottom: 0; left: 0;
+}
+.hg-small-circle {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: var(--bh-black);
+  bottom: 80px; right: 240px;
+}
+.hg-yellow-sq {
+  width: 60px; height: 60px;
+  background: var(--bh-yellow);
+  bottom: 130px; right: 180px;
+}
+.hg-red-tri {
+  width: 0; height: 0;
+  border-left: 80px solid transparent;
+  border-right: 80px solid transparent;
+  border-top: 80px solid var(--bh-red);
+  bottom: 0; right: 0;
+}
+
+.home-content {
+  position: relative;
+  z-index: 2;
+  padding: 60px 80px 60px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--bh-black);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  background: var(--bh-yellow);
+  display: inline-block;
+  padding: 5px 14px;
+}
+
+.home-headline {
+  font-size: clamp(80px, 11vw, 160px);
+  font-weight: 900;
+  line-height: 0.88;
+  color: var(--bh-black);
+  margin-bottom: 48px;
+  mix-blend-mode: multiply;
+}
+
+.home-headline .word-lo {
+  color: var(--bh-red);
+  display: block;
+}
+
+.home-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;
+}
+
+.btn-main {
+  font-family: 'Abraham', 'Rubik', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  background: var(--bh-black);
+  color: var(--bh-yellow);
+  border: none;
+  padding: 18px 32px;
+  cursor: pointer;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background .2s, color .2s;
+  letter-spacing: 0.02em;
+}
+.btn-main:hover { background: var(--bh-red); color: var(--bh-cream); }
+.btn-main .btn-dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--bh-red);
+  flex-shrink: 0;
+}
+.btn-main:hover .btn-dot { background: var(--bh-yellow); }
+
+.btn-outline {
+  font-family: 'Abraham', 'Rubik', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  background: transparent;
+  color: var(--bh-black);
+  border: 2.5px solid var(--bh-black);
+  padding: 14px 28px;
+  cursor: pointer;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background .2s, color .2s;
+}
+.btn-outline:hover { background: var(--bh-black); color: var(--bh-cream); }
+
+/* ════════════════════════════
+   INNER PAGES
+════════════════════════════ */
+.inner-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  grid-template-rows: auto 1fr;
+}
+
+.side-stripe {
+  background: var(--bh-black);
+  grid-row: 1 / -1;
+  grid-column: 1;
+}
+
+.inner-main {
+  grid-column: 2;
+  padding: 56px 80px 72px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* decorative circle top-left of inner pages */
+.inner-deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page-heading {
+  font-size: clamp(52px, 8vw, 90px);
+  font-weight: 900;
+  line-height: 0.92;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.heading-accent { color: var(--bh-red); }
+.heading-blue { color: var(--bh-blue); }
+
+.geo-divider {
+  height: 16px;
+  background: var(--bh-black);
+  margin-bottom: 32px;
+  position: relative;
+}
+.geo-divider::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 56px; height: 100%;
+  background: var(--bh-red);
+}
+.geo-divider::before {
+  content: '';
+  position: absolute;
+  left: 56px; top: 0;
+  width: 28px; height: 100%;
+  background: var(--bh-yellow);
+}
+
+.body-text {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--bh-black);
+  margin-bottom: 20px;
+  max-width: 780px;
+  position: relative; z-index: 2;
+}
+
+.pullquote {
+  background: var(--bh-black);
+  color: var(--bh-yellow);
+  padding: 32px 40px;
+  margin: 28px 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  max-width: 780px;
+  position: relative;
+  z-index: 2;
+}
+.pullquote .pq-dot {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--bh-red);
+  margin-bottom: 14px;
+}
+
+.inner-btn-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+  position: relative; z-index: 2;
+}
+
+/* ── WHY page deco ── */
+#page-why .inner-deco-circle.c1 {
+  width: 300px; height: 300px;
+  background: var(--bh-red);
+  opacity: 0.08;
+  top: -80px; left: -80px;
+}
+#page-why .inner-deco-circle.c2 {
+  width: 80px; height: 80px;
+  background: var(--bh-yellow);
+  bottom: 60px; right: 60px;
+}
+
+/* ── WHAT page ── */
+.what-blocks { display: flex; flex-direction: column; gap: 0; max-width: 780px; margin-bottom: 28px; }
+
+.what-block {
+  border: 2.5px solid var(--bh-black);
+  border-bottom: none;
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 20px;
+  align-items: start;
+  background: var(--bh-white);
+  position: relative; z-index: 2;
+}
+.what-block:last-child { border-bottom: 2.5px solid var(--bh-black); }
+
+.wb-number {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--bh-red);
+}
+
+.wb-text {
+  font-size: 16px;
+  line-height: 1.75;
+  padding-top: 6px;
+}
+
+.wb-text strong { color: var(--bh-blue); font-weight: 900; }
+
+/* table */
+.demo-table {
+  width: 100%;
+  max-width: 780px;
+  border-collapse: collapse;
+  margin: 0 0 28px;
+  font-size: 15px;
+  position: relative; z-index: 2;
+}
+.demo-table th {
+  background: var(--bh-black);
+  color: var(--bh-yellow);
+  padding: 12px 16px;
+  text-align: right;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.demo-table td {
+  padding: 12px 16px;
+  border-bottom: 1.5px solid #ccc4b0;
+  background: var(--bh-white);
+}
+.demo-table tr:nth-child(even) td { background: var(--bh-cream); }
+
+.pill {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.pill-wait { background: var(--bh-yellow); color: var(--bh-black); }
+.pill-no   { background: var(--bh-red);    color: #fff; }
+.pill-yes  { background: var(--bh-blue);   color: #fff; }
+
+/* ════════════════════════════
+   CHALLENGE / QUIZ
+════════════════════════════ */
+#page-challenge .inner-deco-circle.c1 {
+  width: 200px; height: 200px;
+  background: var(--bh-yellow);
+  opacity: 0.18;
+  top: 20px; right: -40px;
+}
+
+.quiz-progress {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  position: relative; z-index: 2;
+}
+.qp-step {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2.5px solid #aaa090;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #aaa090;
+  transition: all .25s;
+}
+.qp-step.done   { background: var(--bh-yellow); border-color: var(--bh-yellow); color: var(--bh-black); }
+.qp-step.active { background: var(--bh-red);    border-color: var(--bh-red);    color: #fff; }
+
+.scenario-wrap {
+  max-width: 780px;
+  position: relative; z-index: 2;
+}
+
+.scenario-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--bh-red);
+  color: #fff;
+  padding: 4px 14px;
+  margin-bottom: 16px;
+}
+
+.scenario-question {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 28px;
+  color: var(--bh-black);
+}
+
+.choices { display: flex; flex-direction: column; gap: 10px; }
+
+.choice-btn {
+  font-family: 'Abraham', 'Rubik', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  background: var(--bh-white);
+  color: var(--bh-black);
+  border: 2px solid var(--bh-black);
+  padding: 16px 20px;
+  cursor: pointer;
+  text-align: right;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: background .15s, color .15s;
+}
+.choice-btn:hover { background: var(--bh-black); color: var(--bh-cream); }
+
+.choice-btn .cb-bullet {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  flex-shrink: 0;
+  margin-top: 4px;
+  transition: background .15s;
+}
+
+.choice-btn.sel-good {
+  background: var(--bh-blue); color: #fff; border-color: var(--bh-blue);
+  pointer-events: none;
+}
+.choice-btn.sel-bad {
+  background: var(--bh-red); color: #fff; border-color: var(--bh-red);
+  pointer-events: none;
+}
+.choice-btn.dimmed { opacity: 0.28; pointer-events: none; }
+
+.feedback-bar {
+  display: none;
+  margin-top: 20px;
+  padding: 18px 22px;
+  font-size: 16px;
+  line-height: 1.65;
+  border-right: 6px solid;
+}
+.feedback-bar.show { display: block; }
+.feedback-bar.good { border-color: var(--bh-blue); background: #e8f0f8; color: #0d2a50; }
+.feedback-bar.bad  { border-color: var(--bh-red);  background: #faeae6; color: #5a1208; }
+
+.next-q-btn {
+  font-family: 'Abraham', 'Rubik', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  background: var(--bh-black);
+  color: var(--bh-yellow);
+  border: none;
+  padding: 14px 28px;
+  cursor: pointer;
+  margin-top: 20px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  transition: background .2s;
+}
+.next-q-btn.show { display: inline-flex; }
+.next-q-btn:hover { background: var(--bh-blue); }
+.next-q-btn .nq-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--bh-red);
+}
+
+/* results */
+.results-banner {
+  display: none;
+  background: var(--bh-black);
+  padding: 48px;
+  max-width: 780px;
+  position: relative; z-index: 2;
+  overflow: hidden;
+}
+.results-banner.show { display: block; }
+
+.rb-top {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 24px;
+}
+
+.rb-score-circle {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: var(--bh-yellow);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.rb-score-circle .sc-num {
+  font-size: 34px; font-weight: 900; color: var(--bh-black); line-height: 1;
+}
+.rb-score-circle .sc-of {
+  font-size: 11px; color: #666; font-weight: 700;
+}
+
+.rb-title { font-size: 28px; font-weight: 900; color: var(--bh-yellow); margin-bottom: 8px; }
+.rb-body  { font-size: 15px; color: #d8d0c0; line-height: 1.65; }
+
+.rb-deco-circle {
+  position: absolute;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: var(--bh-red);
+  opacity: 0.15;
+  bottom: -30px; left: -30px;
+}
+
+.restart-btn {
+  font-family: 'Abraham', 'Rubik', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  background: var(--bh-red);
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  cursor: pointer;
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background .2s;
+}
+.restart-btn:hover { background: var(--bh-blue); }
+
+/* ── small utility ── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); border: 0;
+}
+</style>
+</head>
+<body>
+<div id="site-wrap">
+
+<!-- ════ HOME ════ -->
+<section id="page-home" class="page active" aria-label="דף הבית">
+
+  <!-- Bauhaus background geometry -->
+  <div class="home-geo hg-yellow-rect"></div>
+  <div class="home-geo hg-black-bar"></div>
+  <div class="home-geo hg-red-circle"></div>
+  <div class="home-geo hg-blue-tri"></div>
+  <div class="home-geo hg-small-circle"></div>
+  <div class="home-geo hg-yellow-sq"></div>
+  <div class="home-geo hg-red-tri"></div>
+
+  <div class="home-content">
+    <div class="home-label">אתגר חברתי</div>
+    <div class="home-headline">
+      לרדוף<br>אחרי<br>
+      <span class="word-lo">לא</span>
+    </div>
+    <div class="home-buttons">
+      <button class="btn-main" onclick="go('page-challenge')">
+        התחל את האתגר!
+        <div class="btn-dot"></div>
+      </button>
+      <button class="btn-outline" onclick="go('page-what')">מה זה אומר?</button>
+      <button class="btn-outline" onclick="go('page-why')">למה זה חשוב?</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════ WHY ════ -->
+<section id="page-why" class="page" aria-label="למה זה חשוב">
+  <div class="topbar">
+    <div class="topbar-title">המשימה: כמה שיותר <span>לא</span></div>
+    <button class="back-btn" onclick="go('page-home')">← חזרה</button>
+  </div>
+  <div class="inner-body">
+    <div class="side-stripe"></div>
+    <div class="inner-main">
+      <div class="inner-deco-circle c1"></div>
+      <div class="inner-deco-circle c2"></div>
+
+      <h1 class="page-heading">למה זה<br><span class="heading-accent">חשוב?</span></h1>
+      <div class="geo-divider"></div>
+
+      <p class="body-text">וואו, כל כך הרבה סיבות...</p>
+      <p class="body-text">קודם כל, זה מעלה את הביטחון העצמי. ברמות. זה עוזר לבנות תחושת מסוגלות, להיות יותר בעשייה, ובעיקר — זה עוזר למי מאיתנו שמאוד מונעים מחרדה, להתחיל לנוע ממקומות אחרים.</p>
+      <p class="body-text">בסוף אנחנו לומדים לשנות את המיינדסט שלנו. כשאנחנו מכוונים ל״לא״, אנחנו מתכוננים לגרוע מכל. וכשאנחנו מבינים שהוא לא גרוע בכלל, אלא חיובי ותורם — זה הופך להרבה יותר קל.</p>
+
+      <div class="pullquote">
+        <div class="pq-dot"></div>
+        תראו כמה מעלות יש לאתגר הזה, להתנסות הזאת — ועוד לפני שדיברנו על האופציה של קבלת ה״כן״.
+      </div>
+
+      <p class="body-text">מה אם תקבלו את ההתמחות שרציתם? תכירו חבר חדש? תפתחו את העסק שלכם? הכל מתחיל בלהעז לשאול.</p>
+
+      <div class="inner-btn-row">
+        <button class="btn-main" onclick="go('page-challenge')">
+          התחל את האתגר!
+          <div class="btn-dot"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ WHAT ════ -->
+<section id="page-what" class="page" aria-label="מה זה אומר">
+  <div class="topbar">
+    <div class="topbar-title">המשימה: כמה שיותר <span>לא</span></div>
+    <button class="back-btn" onclick="go('page-home')">← חזרה</button>
+  </div>
+  <div class="inner-body">
+    <div class="side-stripe" style="background: var(--bh-blue);"></div>
+    <div class="inner-main">
+      <div class="inner-deco-circle" style="width:180px;height:180px;background:var(--bh-blue);opacity:0.07;top:-40px;right:-40px;border-radius:50%;"></div>
+      <div class="inner-deco-circle" style="width:60px;height:60px;background:var(--bh-yellow);bottom:80px;left:20px;border-radius:50%;position:absolute;"></div>
+
+      <h1 class="page-heading">מה זה<br><span class="heading-blue">אומר?</span></h1>
+      <div class="geo-divider" style="--after-color: var(--bh-blue);">
+        <style>#page-what .geo-divider::after{background:var(--bh-blue);}</style>
+      </div>
+
+      <div class="what-blocks">
+        <div class="what-block">
+          <div class="wb-number">1</div>
+          <div class="wb-text">בגדול, ממש כמו שזה נשמע. <strong>אנחנו מציבים לעצמנו את קבלת ה״לא״ מאנשים כמטרה.</strong> מדברים עם אנשים, מבקשים דברים, מנסים, מעזים, פועלים.</div>
+        </div>
+        <div class="what-block">
+          <div class="wb-number">2</div>
+          <div class="wb-text">בין אם זה לבקש מספר ממישהו שמצא חן בעינינו, <strong>לבקש התמחות אצל מעצבת שאנחנו מעריצים,</strong> או להציע את השירותים שלנו לאנשים שמתעניינים.</div>
+        </div>
+        <div class="what-block">
+          <div class="wb-number">3</div>
+          <div class="wb-text">למתקדמים, ממליצים <strong>לבנות טבלה.</strong> להציב מטרה — נניח, 5 ״לא״ בשבוע — ולעקוב אחרי הסטטוס:</div>
+        </div>
+      </div>
+
+      <table class="demo-table">
+        <thead>
+          <tr>
+            <th>מה ביקשתי</th>
+            <th>ממי</th>
+            <th>סטטוס</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>התמחות בסטודיו</td>
+            <td>מעצבת גרפית</td>
+            <td><span class="pill pill-wait">מחכה לתשובה</span></td>
+          </tr>
+          <tr>
+            <td>שיתוף פעולה</td>
+            <td>עמית לעבודה</td>
+            <td><span class="pill pill-no">קיבלתי לא</span></td>
+          </tr>
+          <tr>
+            <td>פגישת קפה</td>
+            <td>יזמית שהערכתי</td>
+            <td><span class="pill pill-yes">קיבלתי כן!</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="inner-btn-row">
+        <button class="btn-main" onclick="go('page-challenge')">
+          התחל את האתגר!
+          <div class="btn-dot"></div>
+        </button>
+        <button class="btn-outline" onclick="go('page-why')">למה זה חשוב?</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CHALLENGE ════ -->
+<section id="page-challenge" class="page" aria-label="האתגר">
+  <div class="topbar">
+    <div class="topbar-title">המשימה: כמה שיותר <span>לא</span></div>
+    <button class="back-btn" onclick="go('page-home')">← חזרה</button>
+  </div>
+  <div class="inner-body">
+    <div class="side-stripe" style="background: var(--bh-red);"></div>
+    <div class="inner-main">
+      <div class="inner-deco-circle c1" style="width:200px;height:200px;background:var(--bh-yellow);opacity:0.18;top:20px;right:-40px;border-radius:50%;position:absolute;pointer-events:none;"></div>
+
+      <h1 class="page-heading">האתגר<br><span class="heading-accent">מתחיל</span></h1>
+      <div class="geo-divider"></div>
+      <p class="body-text" style="margin-bottom:28px;">כמה מקרים לתרגול. בחר את התגובה שהכי קרובה אליך — אין תשובה אחת נכונה, יש תשובה אמיצה יותר.</p>
+
+      <div class="quiz-progress" id="quiz-progress" aria-label="התקדמות"></div>
+
+      <div class="scenario-wrap" id="quiz-q"></div>
+
+      <div class="results-banner" id="results-banner">
+        <div class="rb-deco-circle"></div>
+        <div class="rb-top">
+          <div class="rb-score-circle">
+            <span class="sc-num" id="res-score">0</span>
+            <span class="sc-of">מתוך 5</span>
+          </div>
+          <div>
+            <div class="rb-title" id="res-title">עשית את זה!</div>
+            <div class="rb-body" id="res-body"></div>
+          </div>
+        </div>
+        <button class="restart-btn" onclick="restartQuiz()">↺ &nbsp; שחק שוב</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+const scenarios = [
+  {
+    tag: "מקרה 1 — הרחוב",
+    q: "ראית מישהו שממש מצא חן בעינייך בקפה. הלב רץ. מה עושים?",
+    choices: [
+      { text: "מחייכים בסתר ויוצאים. 'בטח לא מעוניין/ת ממילא'", good: false, fb: "זה המקום שבו האתגר מתחיל. דחייה דמיונית כואבת יותר מדחייה אמיתית — לפחות האמיתית נותנת תשובה." },
+      { text: "ניגשים, אומרים משהו כנה, ומבקשים להתראות שוב", good: true, fb: "זאת אמיצות! גם אם יגידו לא — הרגשתם שיכולתם. וזה כבר שינוי עצום." },
+      { text: "שולחים חבר/ה שיבדוק", good: false, fb: "קצת פחדנות :) הכוח בלהיות אתה/את שעומד מולם. נסה בפעם הבאה בעצמך." },
+      { text: "מחכים שיגש/תגש אלינו קודם", good: false, fb: "אנחנו מכוונים ל״לא״ — לא ממתינים. הצעד הראשון הוא שלנו." }
+    ]
+  },
+  {
+    tag: "מקרה 2 — עבודה",
+    q: "יש מעצב/ת שאתה מעריץ/ה. רוצה להתמחות. אבל לא מכירים.",
+    choices: [
+      { text: "מחכה שיפתח/תפתח משרה רשמית", good: false, fb: "רוב ההזדמנויות לא מפורסמות. פנייה ישירה ואישית עובדת הרבה יותר." },
+      { text: "שולח/ת הודעת אינסטגרם ספונטנית", good: false, fb: "יוזמה טובה, אבל קצת חסרה גישה מסודרת. עוד קצת מבנה ויגיע." },
+      { text: "כותב/ת הודעה אישית ומסביר/ה בדיוק למה הוא/היא", good: true, fb: "מדויק. אנשים מגיבים לגישה אישית וכנה. גם אם יגידו לא — שמרת על הקשר." },
+      { text: "לא עושה כלום כי 'בטח עסוקים מדי'", good: false, fb: "הם אולי עסוקים — אבל שניה לקרוא הודעה אמיתית? תמיד. אל תחליט/י בשביל השני." }
+    ]
+  },
+  {
+    tag: "מקרה 3 — עסקים",
+    q: "לקוח פוטנציאלי שמע עלייך אבל לא חזר אליך.",
+    choices: [
+      { text: "מחכה בסבלנות שיחזרו", good: false, fb: "סבלנות היא מעלה — אבל לא כשמדובר בעסקים. מעקב ידידותי הוא נורמלי ומקצועי." },
+      { text: "שולח/ת הודעת מעקב קצרה אחרי 3 ימים", good: true, fb: "בדיוק. ״רק רציתי לוודא שקיבלת״ — משפט אחד. פשוט, לא לחצני, ומזכיר שאתה/את שם." },
+      { text: "מניח/ה שאין עניין ועובר/ת הלאה מיד", good: false, fb: "אנשים עסוקים, שוכחים, מוסחים. עקביות עדינה = מקצועיות. לא כניעה." },
+      { text: "שולח/ת כל יום עד שיענו", good: false, fb: "זה כבר הופך לרדיפה :) מעקב כן, הטרדה — לא." }
+    ]
+  },
+  {
+    tag: "מקרה 4 — חברים",
+    q: "רצית להזמין קבוצה לאירוע. פוחד/ת שיגידו 'לא'.",
+    choices: [
+      { text: "לא מזמין/ה — 'יהיה מביך אם רק מעטים יגיעו'", good: false, fb: "מביך יותר הוא לא לנסות בכלל. מי שיגיע — ייהנה." },
+      { text: "מזמין/ה רק שניים בטוחים", good: false, fb: "בטוח זה נוח, אבל לא מאתגר. האתגר הוא לפנות גם למי שאתה/את פחות בטוח/ה לגביו." },
+      { text: "מזמין/ה את כולם, ומוכן/ה לכל תשובה", good: true, fb: "זה ה-spirit! מי שיגיע — מעולה. מי שלא — לא מסמן כלום עלייך." },
+      { text: "מבטל/ת את האירוע לפני שמתחיל", good: false, fb: "עצירה לפני הצעד הראשון. הפחד הצליח. הפעם הבאה — צעד קטן קדימה." }
+    ]
+  },
+  {
+    tag: "מקרה 5 — הכי קשה",
+    q: "ביקשת משהו חשוב ממישהו שאכפת לך ממנו — וקיבלת 'לא'.",
+    choices: [
+      { text: "נסגר/ת לגמרי ומחליט/ת לא לבקש שוב לעולם", good: false, fb: "הלא הזה כאב — זה לגיטימי. אבל אחד לא מגדיר הכל. תן/ני לעצמך לעכל, ואז לחזור." },
+      { text: "מתווכח/ת ומנסה לשכנע", good: false, fb: "לחץ אחרי לא מרחיק. קבלת ה-לא בכבוד היא בעצמה צורת כוח." },
+      { text: "מודה על הכנות ומשתמש/ת בזה כדי להבין מה לשפר", good: true, fb: "זה המיינדסט של האתגר. לא = מידע. לא = שיעור. לא = הדלת עדיין קיימת." },
+      { text: "מתעלם/ת מהכאב ומיד עובר/ת הלאה", good: false, fb: "עיכול רגשי הוא חלק מהתהליך. להתעלם מהכאב לא מחסל אותו — רק מדחה." }
+    ]
+  }
+];
+
+let currentQ = 0, score = 0;
+
+function go(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'page-challenge') {
+    currentQ = 0; score = 0;
+    document.getElementById('results-banner').classList.remove('show');
+    renderProgress(); renderQ();
+  }
+}
+
+function renderProgress() {
+  const el = document.getElementById('quiz-progress');
+  el.innerHTML = '';
+  scenarios.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'qp-step' + (i < currentQ ? ' done' : i === currentQ ? ' active' : '');
+    d.textContent = i < currentQ ? '✓' : i + 1;
+    el.appendChild(d);
+  });
+}
+
+function renderQ() {
+  const el = document.getElementById('quiz-q');
+  if (currentQ >= scenarios.length) {
+    el.innerHTML = '';
+    const banner = document.getElementById('results-banner');
+    banner.classList.add('show');
+    document.getElementById('res-score').textContent = score;
+    const titles = ['מדהים לחלוטין!', 'ממש טוב!', 'על הדרך הנכונה.', 'יש לאן לצמוח.', 'צעד ראשון.'];
+    const bodies = [
+      'חמש מתוך חמש! אתה/את מוכן/ה לעולם האמיתי.',
+      score + '/5 בחירות אמיצות. עוד קצת ואתה/את שם.',
+      score + '/5. ממשיכים לתרגל.',
+      score + '/5. העולם האמיתי ייתן לך יותר הזדמנויות.',
+      score + '/5. ההתחלה היא הקשה. המשך/י.'
+    ];
+    const idx = Math.max(0, 5 - score);
+    document.getElementById('res-title').textContent = titles[idx] || titles[0];
+    document.getElementById('res-body').textContent = bodies[idx] || bodies[0];
+    return;
+  }
+  const s = scenarios[currentQ];
+  let html = `<div class="scenario-tag">${s.tag}</div>
+    <div class="scenario-question">${s.q}</div>
+    <div class="choices" id="choices-list">`;
+  s.choices.forEach((c, i) => {
+    html += <button class="choice-btn" onclick="pick(${i})"><div class="cb-bullet"></div>${c.text}</button>;
+  });
+  html += `</div>
+    <div class="feedback-bar" id="fb"></div>
+    <button class="next-q-btn" id="nqb" onclick="nextQ()">
+      <div class="nq-dot"></div>
+      ${currentQ < scenarios.length - 1 ? 'למקרה הבא ←' : 'לתוצאות ←'}
+    </button>`;
+  el.innerHTML = html;
+}
+
+function pick(idx) {
+  const c = scenarios[currentQ].choices[idx];
+  document.querySelectorAll('.choice-btn').forEach((b, i) => {
+    if (i === idx) b.className = 'choice-btn ' + (c.good ? 'sel-good' : 'sel-bad');
+    else b.className = 'choice-btn dimmed';
+  });
+  const fb = document.getElementById('fb');
+  fb.textContent = c.fb;
+  fb.className = 'feedback-bar show ' + (c.good ? 'good' : 'bad');
+  if (c.good) score++;
+  document.getElementById('nqb').className = 'next-q-btn show';
+}
+
+function nextQ() {
+  currentQ++;
+  renderProgress();
+  renderQ();
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0;
+  document.getElementById('results-banner').classList.remove('show');
+  renderProgress(); renderQ();
+}
+
+renderProgress(); renderQ();
+</script>
+</div>
+</body>
+</html>
